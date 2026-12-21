@@ -89,12 +89,9 @@ export const setUrlHash = ({
   // if (isDebouncing) return;
 
   const run = () => {
-    const url = `${location.origin}/#${id}`;
-    if (id === null) {
-      window.history.replaceState(null, "", "/");
-      return;
-    }
-    window.history.replaceState(null, "", url);
+    const url = new URL(window.location.href);
+    url.hash = id || "";
+    window.history.replaceState(null, "", url.href);
   };
 
   // const onScroll = () => {

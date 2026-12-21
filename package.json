@@ -5,6 +5,7 @@
   "scripts": {
     "build": "rollup -c rollup.config.js && node ssg/export.js && node ssg/postBuild.js",
     "build:skipChart": "rollup -c rollup.config.js && node ssg/export.js",
+    "build:pages": "GITHUB_PAGES=true npm run build:skipChart && touch build/.nojekyll",
     "serve": "serve build -l 8080",
     "type:check": "tsc --noEmit"
   },

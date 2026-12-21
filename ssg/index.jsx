@@ -15,19 +15,19 @@ fs.readdirSync(path.join(__dirname, "../../build/js")).forEach((file) => {
   const regex = /^.+-chunkFile-.+$/;
   if (regex.test(file)) return;
   if (file === "assets") return;
-  jsFiles.push(`<script type="module" src="/js/${file}"></script>`);
+  jsFiles.push(`<script type="module" src="js/${file}"></script>`);
 });
 fs.readdirSync(path.join(__dirname, "../../build/styles")).forEach((file) => {
   if (file === "fonts.css") {
     cssFiles.preload.push(`
-          <link rel="preload" href="/styles/${file}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+          <link rel="preload" href="styles/${file}" as="style" onload="this.onload=null;this.rel='stylesheet'">
           <noscript>
             <link rel="stylesheet" href="styles/${file}">
           </noscript>
     `);
     return;
   }
-  cssFiles.static.push(`<link rel="stylesheet" href="/styles/${file}" />`);
+  cssFiles.static.push(`<link rel="stylesheet" href="styles/${file}" />`);
 });
 // fs.readdirSync(path.join(__dirname, "../../build/favicon")).forEach((file) => {
 //   const regex = /favicon.ico|apple-touch-icon.png|favicon-32x32.png|favicon-16x16.png|site.webmanifest|safari-pinned-tab.svg|browserconfig.xml/;
@@ -44,7 +44,10 @@ export default async (req) => {
   const { html, script } = await renderToStringAsync(() => (
     <App url={req.url} />
   ));
-  const domain = `https://calebtaylor.dev`;
+  const isPages = process.env.GITHUB_PAGES === "true";
+  const domain = isPages
+    ? "https://aquaductape.github.io/my_portfolio"
+    : "https://calebtaylor.dev";
   return `
     <!DOCTYPE html>
     <html lang="${lang}">
@@ -52,12 +55,9 @@ export default async (req) => {
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <title>Caleb Taylor</title>
-      <link rel="preload" href="/fonts/comfortaa-v27-latin-500.woff2" as="font" type="font/woff2"
-        onload="this.onload=null;this.rel='stylesheet'" crossorigin="anonymous">
-      <link rel="preload" href="/fonts/ubuntu-v14-latin-700.woff2" as="font" type="font/woff2"
-        onload="this.onload=null;this.rel='stylesheet'" crossorigin="anonymous">
-      <link rel="preload" href="/fonts/ubuntu-v14-latin-regular.woff2" as="font" type="font/woff2"
-        onload="this.onload=null;this.rel='stylesheet'" crossorigin="anonymous">
+      <link rel="preload" href="fonts/comfortaa-v27-latin-500.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+      <link rel="preload" href="fonts/ubuntu-v14-latin-700.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+      <link rel="preload" href="fonts/ubuntu-v14-latin-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
       ${cssFiles.preload.join("")}
       ${cssFiles.static.join("")}
       ${faviconFiles.join("")}
@@ -67,18 +67,19 @@ export default async (req) => {
       <meta name="author" content="Caleb Taylor" />
       <meta name="keywords" content="JavaScript, React, Front end, Fullstack, Sass, Los Angeles">
       <meta name="theme-color" content="#25385b">
-      <meta name="google-site-verification" content="DKvE2Lk-6ot4QrMLyu7NeflH_nxZ4QHzAd0n0XeO7Bc" />
+      ${isPages
+        ? '<meta name="robots" content="noindex" />'
+        : '<meta name="google-site-verification" content="DKvE2Lk-6ot4QrMLyu7NeflH_nxZ4QHzAd0n0XeO7Bc" />'}
 
       <!-- Favicon -->
-      <link rel="shortcut icon" href="/favicon/favicon.ico" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
-      <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
-      <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
-      <link rel="manifest" href="/favicon/site.webmanifest">
-      <link rel="mask-icon" href="/favicon/safari-pinned-tab.svg" color="#25385b">
-      <meta name="msapplication-config" content="/favicon/browserconfig.xml" />
+      <link rel="shortcut icon" href="favicon/favicon.ico" />
+      <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+      <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+      <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+      <link rel="manifest" href="favicon/site.webmanifest">
+      <link rel="mask-icon" href="favicon/safari-pinned-tab.svg" color="#25385b">
+      <meta name="msapplication-config" content="favicon/browserconfig.xml" />
       <meta name="msapplication-TileColor" content="#25385b">
-      <link rel="manifest" href="/favicon/manifest.json" />
 
       <!-- Open Graph Protocol -->
       <meta property="og:title" content="Caleb Taylor" />

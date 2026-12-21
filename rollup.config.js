@@ -11,6 +11,7 @@ import sass from "sass";
 import CleanCSS from "clean-css";
 import { terser } from "rollup-plugin-terser";
 
+const isPages = process.env.GITHUB_PAGES === "true";
 const extensions = [".ts", ".tsx", ".jsx"];
 const styleRegex = /^.*css|scss$/;
 const sassRegex = /^.*scss$/;
@@ -46,7 +47,9 @@ export default [
             dest: "build/favicon",
           },
           {
-            src: ["public/open-graph/*"],
+            src: isPages
+              ? ["public/open-graph/calebtaylorlogo_og-image1.png"]
+              : ["public/open-graph/*"],
             dest: "build/open-graph",
           },
           {
@@ -58,7 +61,7 @@ export default [
             dest: "build/fonts",
           },
           {
-            src: ["public/misc/*"],
+            src: isPages ? ["public/misc/*.svg"] : ["public/misc/*"],
             dest: "build/misc",
           },
           {
